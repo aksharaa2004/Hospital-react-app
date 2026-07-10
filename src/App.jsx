@@ -5,16 +5,24 @@ import heroImg from './assets/hero.png'
 import './App.css'
 import Register from './Compontents/Register'
 import Search from './Compontents/Search'
-import Delete from './Compontents/Discharge'
+
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import Discharge from './Compontents/Discharge'
+import View from './Compontents/View'
 
 function App() {
   const [count, setCount] = useState(0)
 
   return (
     <>
-     <Register/>
-     <Search/>
-     {/* <Delete/> */}
+    <BrowserRouter>
+    <Routes>
+      <Route path='/' element={<Register/>}/>
+      <Route path='/Search' element={<Search/>}/>
+      <Route path='/Discharge' element={<Discharge/>}/>
+      <Route path='/View' element={<View/>}/>
+      </Routes>
+      </BrowserRouter>
     </>
   )
 }
